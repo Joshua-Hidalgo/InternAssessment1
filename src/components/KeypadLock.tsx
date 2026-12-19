@@ -62,50 +62,46 @@ export default function KeypadLock({ length = 4, onSubmit }: Props) {
 
   const displayColor =
     status === "wrong"
-      ? "text-red-400 border-red-500"
+      ? "text-danger !border-danger"
       : status === "ok"
-        ? "text-emerald-400 border-emerald-500"
-        : "text-amber-300 border-slate-600";
+        ? "text-ok !border-ok"
+        : "text-accent";
 
   return (
     <div className="flex flex-col items-center gap-4">
+      <div className="flex w-full items-center justify-between text-xs text-muted">
+        <span>ENTER {length}-DIGIT CODE</span>
+        <span className={status === "wrong" ? "text-danger" : status === "ok" ? "text-ok" : ""}>
+          {status === "wrong" ? "DENIED" : status === "ok" ? "GRANTED" : "LOCKED"}
+        </span>
+      </div>
+
       <div
-        className={`flex h-14 w-full items-center justify-center rounded-lg border bg-black font-mono text-3xl tracking-[0.5em] ${displayColor} ${
+        className={`lcd flex h-16 w-full items-center justify-center rounded-xl font-display text-3xl tracking-[0.45em] ${displayColor} ${
           status === "wrong" ? "anim-shake" : ""
         }`}
         aria-live="polite"
       >
-        {code.padEnd(length, "•").split("").join(" ")}
+        {code.padEnd(length, "_").split("").join(" ")}
       </div>
 
       <div className="grid w-full grid-cols-3 gap-2">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-          <button
-            key={d}
-            onClick={() => press(d)}
-            className="rounded-lg bg-slate-800 py-3 text-xl font-semibold hover:bg-slate-700 active:scale-95"
-          >
+          <button key={d} onClick={() => press(d)} className="key py-3 text-xl">
             {d}
           </button>
         ))}
-        <button
-          onClick={backspace}
-          aria-label="Backspace"
-          className="rounded-lg bg-slate-800 py-3 text-xl hover:bg-slate-700 active:scale-95"
-        >
+        <button onClick={backspace} aria-label="Backspace" className="key py-3 text-xl text-muted">
           ⌫
         </button>
-        <button
-          onClick={() => press("0")}
-          className="rounded-lg bg-slate-800 py-3 text-xl font-semibold hover:bg-slate-700 active:scale-95"
-        >
+        <button onClick={() => press("0")} className="key py-3 text-xl">
           0
         </button>
         <button
           onClick={enter}
           disabled={code.length !== length}
           aria-label="Enter"
-          className="rounded-lg bg-emerald-600 py-3 text-xl font-semibold hover:bg-emerald-500 active:scale-95 disabled:opacity-40"
+          className="key border-ok py-3 text-xl text-ok"
         >
           ✓
         </button>

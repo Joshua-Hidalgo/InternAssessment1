@@ -8,7 +8,7 @@ Do not add features, libraries, or abstractions unless explicitly asked.
 - Tailwind CSS for styling. No CSS-in-JS, no UI component libraries.
 - State: **Zustand** with `persist` (localStorage). No Redux, no Context for game state.
 - No backend, no database, no API routes. Persistence is localStorage only.
-- Only dependency beyond the scaffold: `zustand`. Ask before adding any other package.
+- Only dependencies beyond the scaffold: `zustand` (state) and `@fontsource-variable/orbitron` (self-hosted display font). Ask before adding any other package.
 - If unsure about a Next.js API, check `node_modules/next/dist/docs/` instead of guessing.
 
 ## Project structure
@@ -17,6 +17,7 @@ src/
   app/            layout.tsx, page.tsx, globals.css
   components/     UI only (Game, Room, Inventory, HUD, Toast, Modal,
                   KeypadLock, ColorSequence, ItemDetail, MenuScreen, EndScreen)
+  components/room/Art.tsx   pure SVG drawings of the room (no logic)
   lib/gameData.ts static content: items, objects, hints, constants
   store/gameStore.ts  ALL game state + ALL game rules
 ```
@@ -48,6 +49,17 @@ ER-03 inventory (collect, inspect, use) · ER-04 prerequisite-based unlocking ·
 ER-05 countdown timer · ER-06 limited hints · ER-07 feedback for right/wrong actions ·
 ER-08 win and lose conditions · ER-09 save, restore, restart · ER-10 custom component
 (`KeypadLock`).
+
+## Visual design system ("Neon Clinical")
+- Dark sci-fi lab. Tokens live in `globals.css` under `@theme static`:
+  `bg, surface, surface-2, line, ink, muted, accent (cyan), warn (amber), ok, danger`.
+  Use them via Tailwind (`text-accent`, `bg-surface-2`, `border-line`) or `var(--color-*)`.
+  Never hard-code new hex colours in components; add a token instead.
+- Display font (`font-display`, Orbitron) only for titles, timer, and headings. Body uses the system font.
+- Reuse the shared classes: `.panel`, `.btn`, `.btn-primary`, `.key`, `.lcd`, `.slot`, `.slot-selected`.
+- The room is one SVG (`viewBox 0 0 800 500`). Each clickable object is a `<Hotspot>` in `Room.tsx`
+  wrapping a drawing from `room/Art.tsx`. Hit boxes are in the `BOX` map. Drawings receive booleans only.
+- Hover/focus glow, dashed "target" outline, and ✓ badges are CSS/SVG only; keep them keyboard accessible.
 
 ## Coding style
 - Function components + hooks. Add `"use client"` to any file that uses state,

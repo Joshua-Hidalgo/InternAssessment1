@@ -1,4 +1,4 @@
-# The Escape Room
+n# The Escape Room
 
 An interactive escape room built with **Next.js (App Router), React, TypeScript, Tailwind CSS, and Zustand**.
 You wake up in a locked research lab. Find clues, solve three connected puzzles, and reach the exit door within **10 minutes**.
@@ -46,6 +46,18 @@ Every step requires the previous one. The prerequisites are enforced inside the 
 | ER-09 Progress | Zustand `persist` (localStorage), Continue / Save & Exit / Restart / New Game |
 | ER-10 Custom component | `KeypadLock.tsx`, a reusable keypad with keyboard support and shake / success states |
 
+## UI / UX design
+
+**Concept: "Neon Clinical"**, a dark research lab lit by a single flickering ceiling lamp, with cyan UI accents and amber for items and the timer.
+
+- **Single SVG room** (`components/room/Art.tsx`): scales perfectly on any screen, objects change appearance with game state (torn calendar, open drawer and locker, glowing hidden message, powered-up panel).
+- **Clear affordances:** hover/focus glow, a context bar that names the hovered object, and dashed amber outlines on valid targets while an item is selected.
+- **Feedback:** coloured toasts with icons (✔ ✖ ℹ), shake on wrong input, ✓ badges on solved objects, red flicker and time bar in the last minute.
+- **Inventory as slots** with select (amber glow) and inspect (🔍).
+- **Accessibility:** keyboard-operable hotspots (Tab, Enter, Space), `aria-label`s, focus rings, `prefers-reduced-motion` support, text contrast on dark surfaces.
+- **Responsive:** tested at 375px and desktop widths.
+- **Design tokens** in `globals.css` (`@theme`) keep colours consistent. Orbitron is self-hosted via `@fontsource-variable/orbitron` (no external requests).
+
 ## Architecture
 
 ```
@@ -61,7 +73,7 @@ src/
 - **State management: Zustand + `persist`.** Minimal boilerplate, no providers, and built-in localStorage persistence for ER-09. Components subscribe to small selectors, so the 1-second timer tick only re-renders the HUD. All rules live in store actions, which keeps validation in one place.
 - **Hydration safety.** `persist` uses `skipHydration`; `Game.tsx` rehydrates in `useEffect`, so server and client markup match (no Next.js hydration errors).
 - **Timer.** One `setInterval` that exists only while `phase === "playing"` and is cleaned up on change. Time is paused in the menu and across refreshes.
-- **No other libraries.** Animations are plain CSS keyframes, and the scene is built from CSS and emoji (no image assets).
+- **Minimal libraries.** Only `zustand` and the self-hosted `@fontsource-variable/orbitron` font. Animations are plain CSS keyframes and the scene is hand-built SVG (no image assets).
 - **Edge cases handled.** Actions are ignored once the game is won or lost; prerequisites are re-checked inside every action; wrong inputs reset cleanly; modals close on Esc / backdrop; selecting an item you don't own is rejected; refresh mid-game returns to the menu with Continue.
 
 ## AI usage

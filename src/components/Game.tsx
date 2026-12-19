@@ -37,14 +37,14 @@ export default function Game() {
   }, [phase, tick]);
 
   if (!ready) {
-    return <p className="mt-24 text-slate-400">Loading…</p>;
+    return <p className="mt-24 text-muted">Loading…</p>;
   }
 
   if (phase === "menu") return <MenuScreen />;
   if (phase === "won" || phase === "lost") return <EndScreen />;
 
   return (
-    <div className="flex w-full max-w-3xl flex-col gap-3">
+    <div className="flex w-full max-w-4xl flex-col gap-3">
       <HUD />
       <Room />
       <Inventory />

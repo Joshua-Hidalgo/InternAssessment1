@@ -1,5 +1,6 @@
 "use client";
 
+import { TOTAL_TIME } from "@/lib/gameData";
 import { useGameStore } from "@/store/gameStore";
 
 export function formatTime(totalSeconds: number) {
@@ -16,43 +17,53 @@ export default function HUD() {
   const newGame = useGameStore((s) => s.newGame);
 
   const urgent = timeLeft <= 60;
+  const pct = Math.max(0, Math.min(100, (timeLeft / TOTAL_TIME) * 100));
 
   const handleRestart = () => {
     if (window.confirm("Restart the game? Your current progress will be lost.")) newGame();
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-900 px-4 py-3">
-      <div
-        className={`font-mono text-2xl font-bold tabular-nums ${
-          urgent ? "anim-flicker text-red-400" : "text-amber-400"
-        }`}
-        aria-label="Time remaining"
-        role="timer"
-      >
-        ⏱ {formatTime(timeLeft)}
+    <div className="panel px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="text-xs uppercase tracking-widest text-muted">Lockdown in</span>
+          <span
+            role="timer"
+            aria-label="Time remaining"
+            className={`font-display text-2xl font-bold tabular-nums sm:text-3xl ${
+              urgent ? "anim-flicker text-danger" : "text-warn"
+            }`}
+          >
+            {formatTime(timeLeft)}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <button onClick={requestHint} disabled={hintsLeft <= 0} className="btn">
+            💡 Hint <span className="font-display text-warn">{hintsLeft}</span>
+          </button>
+          <button
+            onClick={saveAndExit}
+            className="btn"
+            title="Progress is saved automatically. This returns to the menu."
+          >
+            💾 Save &amp; Exit
+          </button>
+          <button onClick={handleRestart} className="btn">
+            🔄 Restart
+          </button>
+        </div>
       </div>
-      <div className="flex flex-wrap gap-2 text-sm">
-        <button
-          onClick={requestHint}
-          disabled={hintsLeft <= 0}
-          className="rounded-lg bg-slate-800 px-3 py-1.5 hover:bg-slate-700 disabled:opacity-40"
-        >
-          💡 Hint ({hintsLeft})
-        </button>
-        <button
-          onClick={saveAndExit}
-          className="rounded-lg bg-slate-800 px-3 py-1.5 hover:bg-slate-700"
-          title="Progress is saved automatically. This returns to the menu."
-        >
-          💾 Save &amp; Exit
-        </button>
-        <button
-          onClick={handleRestart}
-          className="rounded-lg bg-slate-800 px-3 py-1.5 hover:bg-slate-700"
-        >
-          🔄 Restart
-        </button>
+
+      {/* time bar */}
+      <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
+        <div
+          className={`h-full rounded-full transition-[width] duration-1000 ease-linear ${
+            urgent ? "bg-danger" : "bg-accent"
+          }`}
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   );

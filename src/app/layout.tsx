@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/orbitron"; // self-hosted display font (no network needed)
 import "./globals.css";
 
 export const metadata: Metadata = {

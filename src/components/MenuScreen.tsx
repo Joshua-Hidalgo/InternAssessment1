@@ -2,6 +2,12 @@
 
 import { useGameStore } from "@/store/gameStore";
 
+const RULES = [
+  { icon: "🖱️", title: "Investigate", text: "Click objects in the room to examine them." },
+  { icon: "🎒", title: "Use items", text: "Select an item, then click where to use it." },
+  { icon: "💡", title: "Stay sharp", text: "You only get 3 hints and 10 minutes." },
+];
+
 export default function MenuScreen() {
   const started = useGameStore((s) => s.started);
   const timeLeft = useGameStore((s) => s.timeLeft);
@@ -16,35 +22,40 @@ export default function MenuScreen() {
   };
 
   return (
-    <div className="anim-pop mt-10 flex max-w-md flex-col items-center gap-5 text-center sm:mt-20">
-      <div className="text-6xl">🔐</div>
-      <h1 className="text-3xl font-bold tracking-tight text-amber-400">The Escape Room</h1>
-      <p className="text-slate-300">
-        You wake up inside a locked research facility. Search the room, solve the
-        puzzles, and escape before the timer runs out.
+    <div className="anim-pop mt-6 flex w-full max-w-xl flex-col items-center gap-6 text-center sm:mt-14">
+      <div className="anim-float flex h-20 w-20 items-center justify-center rounded-full border border-accent/50 bg-surface text-4xl shadow-[0_0_40px_rgba(34,211,238,0.25)]">
+        🔐
+      </div>
+
+      <div>
+        <p className="mb-2 text-xs uppercase tracking-[0.35em] text-muted">Facility 07 · Containment Lab</p>
+        <h1 className="glow-text font-display text-4xl font-black tracking-wider text-accent sm:text-5xl">
+          THE ESCAPE ROOM
+        </h1>
+      </div>
+
+      <p className="max-w-md text-muted">
+        You wake up inside a locked research facility. Search the room, solve the connected
+        puzzles, and reach the exit before lockdown.
       </p>
-      <ul className="text-left text-sm text-slate-400">
-        <li>🖱️ Click objects to examine them</li>
-        <li>🎒 Select an item, then click an object to use it</li>
-        <li>💡 You only have 3 hints</li>
+
+      <ul className="grid w-full gap-3 sm:grid-cols-3">
+        {RULES.map((r) => (
+          <li key={r.title} className="panel px-3 py-4">
+            <div className="text-2xl">{r.icon}</div>
+            <div className="mt-1 text-sm font-semibold text-ink">{r.title}</div>
+            <div className="mt-1 text-xs text-muted">{r.text}</div>
+          </li>
+        ))}
       </ul>
-      <div className="flex w-full flex-col gap-3">
+
+      <div className="flex w-full max-w-xs flex-col gap-3">
         {canContinue && (
-          <button
-            onClick={continueGame}
-            className="rounded-lg bg-amber-500 px-5 py-3 font-semibold text-slate-950 hover:bg-amber-400"
-          >
+          <button onClick={continueGame} className="btn btn-primary">
             ▶ Continue
           </button>
         )}
-        <button
-          onClick={handleNew}
-          className={`rounded-lg px-5 py-3 font-semibold ${
-            canContinue
-              ? "border border-slate-600 text-slate-200 hover:bg-slate-800"
-              : "bg-amber-500 text-slate-950 hover:bg-amber-400"
-          }`}
-        >
+        <button onClick={handleNew} className={canContinue ? "btn py-3" : "btn btn-primary"}>
           {canContinue ? "New Game" : "Start Game"}
         </button>
       </div>

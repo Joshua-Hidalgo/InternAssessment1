@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 
 interface Props {
   title: string;
@@ -9,6 +9,13 @@ interface Props {
 }
 
 export default function Modal({ title, onClose, children }: Props) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  // Move focus into the dialog so keyboard events don't reach the room behind it.
+  useEffect(() => {
+    dialogRef.current?.focus();
+  }, []);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -19,23 +26,21 @@ export default function Modal({ title, onClose, children }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
+        ref={dialogRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
-        className="anim-pop w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl"
+        className="panel anim-pop w-full max-w-sm p-5 outline-none"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-semibold text-slate-100">{title}</h2>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="rounded px-2 text-slate-400 hover:bg-slate-800 hover:text-white"
-          >
+          <h2 className="font-display text-sm tracking-widest text-accent">{title}</h2>
+          <button onClick={onClose} aria-label="Close" className="btn px-2.5 py-1">
             ✕
           </button>
         </div>
