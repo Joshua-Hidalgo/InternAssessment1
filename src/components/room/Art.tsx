@@ -136,12 +136,7 @@ export function CalendarArt({ taken }: { taken: boolean }) {
           fill="#0f1b30"
         />
       ) : (
-        <>
-          <text x="105" y="167" textAnchor="middle" fontSize="9" fill="#475569">
-            1987
-          </text>
-          <ellipse cx="105" cy="164" rx="17" ry="8" fill="none" stroke="#dc2626" strokeWidth="1.5" />
-        </>
+        <ellipse cx="116" cy="138" rx="9" ry="7" fill="none" stroke="#dc2626" strokeWidth="1.6" />
       )}
     </g>
   );

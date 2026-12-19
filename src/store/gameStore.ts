@@ -6,6 +6,7 @@ import {
   HINTS,
   ItemId,
   KEYPAD_CODE,
+  LORE,
   MAX_HINTS,
   NO_FLAGS,
   ObjectId,
@@ -59,6 +60,8 @@ const freshProgress = () => ({
 });
 
 let feedbackCounter = 0;
+let lastTickAt = 0; // real clock time of the previous tick (see tick())
+let loreIndex = 0;
 
 export const useGameStore = create<GameStore>()(
   persist(
@@ -92,7 +95,9 @@ export const useGameStore = create<GameStore>()(
         feedback: null,
 
         // ---------- game flow ----------
-        newGame: () =>
+        newGame: () => {
+          lastTickAt = Date.now();
+          loreIndex = 0;
           set({
             ...freshProgress(),
             phase: "playing",
@@ -100,11 +105,15 @@ export const useGameStore = create<GameStore>()(
             openPuzzle: null,
             inspecting: null,
             feedback: null,
-          }),
+          });
+        },
 
         continueGame: () => {
           const s = get();
-          if (s.started && s.timeLeft > 0) set({ phase: "playing" });
+          if (s.started && s.timeLeft > 0) {
+            lastTickAt = Date.now();
+            set({ phase: "playing" });
+          }
         },
 
         saveAndExit: () =>
@@ -113,7 +122,11 @@ export const useGameStore = create<GameStore>()(
         tick: () => {
           const s = get();
           if (s.phase !== "playing") return;
-          const next = s.timeLeft - 1;
+          // Count real elapsed seconds, so a throttled background tab can't freeze the clock.
+          const now = Date.now();
+          const elapsed = lastTickAt ? Math.max(1, Math.round((now - lastTickAt) / 1000)) : 1;
+          lastTickAt = now;
+          const next = s.timeLeft - elapsed;
           if (next <= 0) {
             set({ timeLeft: 0, phase: "lost", openPuzzle: null, inspecting: null });
           } else {
@@ -151,7 +164,7 @@ export const useGameStore = create<GameStore>()(
               return;
 
             case "bookshelf":
-              say("info", "Dusty lab manuals. Nothing useful here.");
+              say("info", LORE[Math.min(loreIndex++, LORE.length - 1)]);
               return;
 
             case "drawer":

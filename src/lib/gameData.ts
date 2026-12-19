@@ -6,6 +6,13 @@ export const KEYPAD_CODE = "1987";
 export const COLOR_SEQUENCE = ["red", "blue", "green"] as const;
 export const COLOR_OPTIONS = ["red", "blue", "green", "yellow"] as const;
 
+/** Optional story lines shown when the bookshelf is clicked (not needed to win). */
+export const LORE = [
+  "A research log: “Project Lumen was never meant to leave this lab.”",
+  "Another entry: “If you wake up locked in, check the walls. I hid the way out.”",
+  "Only dusty manuals remain. Nothing else useful here.",
+];
+
 export type ItemId =
   | "calendar-note"
   | "brass-key"
@@ -49,33 +56,33 @@ export const ITEMS: Record<ItemId, ItemDef> = {
     name: "Calendar Page",
     emoji: "📄",
     description:
-      "A torn calendar page. One year is circled in red ink: 1987. Beside it someone scribbled: “desk drawer”.",
+      "A torn calendar page from Dr. Voss's office. The year Facility 07 opened is circled in red ink: 1987. Beside it she scribbled: “spare key, desk drawer”.",
   },
   "brass-key": {
     id: "brass-key",
     name: "Brass Key",
     emoji: "🗝️",
-    description: "A small brass key with the tag “LOCKER”. Select it, then click the locker.",
+    description: "A small brass key tagged “LOCKER 3 · D. VOSS”. Select it, then click the locker.",
   },
   "uv-light": {
     id: "uv-light",
     name: "UV Light",
     emoji: "🔦",
     description:
-      "A handheld ultraviolet torch. Some things only show up under this light. Select it, then click something on the wall.",
+      "Security's UV torch. Dr. Voss marked her sensitive notes in invisible ink. Select it, then click something on the wall.",
   },
   "color-note": {
     id: "color-note",
     name: "Hidden Message",
     emoji: "🧾",
     description:
-      "Revealed by UV light: “Power-up order: RED, then BLUE, then GREEN.”",
+      "Revealed by UV light, signed D. Voss: “Emergency override. Power-up order: RED, then BLUE, then GREEN.”",
   },
   "access-card": {
     id: "access-card",
     name: "Access Card",
     emoji: "💳",
-    description: "A security access card. It should work on the exit door's reader.",
+    description: "Level 4 clearance card, “M. VOSS”. It should work on the exit door's reader.",
   },
 };
 

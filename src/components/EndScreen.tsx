@@ -28,8 +28,8 @@ export default function EndScreen() {
 
       <p className="text-muted">
         {won
-          ? "The door swings open and fresh air fills your lungs. Mission complete."
-          : "Time ran out and the facility sealed itself for good. Try again."}
+          ? "The door slides open and cold night air hits your face. Dr. Voss's secrets stay sealed inside, for now. Mission complete."
+          : "The lockdown became permanent and Facility 07 swallowed another secret. Try again."}
       </p>
 
       {won && (

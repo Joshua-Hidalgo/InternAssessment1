@@ -34,10 +34,15 @@ export default function MenuScreen() {
         </h1>
       </div>
 
-      <p className="max-w-md text-muted">
-        You wake up inside a locked research facility. Search the room, solve the connected
-        puzzles, and reach the exit before lockdown.
-      </p>
+      <div className="panel max-w-md px-5 py-4 text-left">
+        <div className="mb-2 font-display text-xs tracking-widest text-warn">MISSION BRIEFING</div>
+        <p className="text-sm leading-relaxed text-muted">
+          You are a night-shift technician at Facility 07. After a containment alarm, every door
+          sealed and you blacked out. You wake in <span className="text-ink">Dr. Voss&apos;s lab</span>,
+          the one who vanished with Project Lumen. Her notes, hidden around the room, are the only
+          way out. Find them, restore power, and reach the exit before the lockdown becomes permanent.
+        </p>
+      </div>
 
       <ul className="grid w-full gap-3 sm:grid-cols-3">
         {RULES.map((r) => (
