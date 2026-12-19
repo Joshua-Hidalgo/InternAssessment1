@@ -4,7 +4,7 @@ An interactive, browser-based escape room built with **Next.js (App Router), Rea
 
 > **Story:** You are a night-shift technician at *Facility 07*. After a containment alarm every door sealed and you blacked out. You wake up in Dr. Voss's lab, the scientist who vanished with *Project Lumen*. Her hidden notes are the only way out. Solve the connected puzzles and reach the exit within **10 minutes**.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://escape-room-hidalgo.vercel.app
 
 ---
 
