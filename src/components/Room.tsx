@@ -5,27 +5,29 @@ import { ITEMS, OBJECTS, type ObjectId } from "@/lib/gameData";
 import { useGameStore } from "@/store/gameStore";
 import {
   Badge,
-  CalendarArt,
+  CabinetArt,
+  ChartArt,
+  ChestArt,
+  ConsoleArt,
   Defs,
   DoorArt,
-  DrawerArt,
-  LockerArt,
-  PaintingArt,
-  PanelArt,
+  Lightning,
+  PortraitArt,
   Scene,
   ShelfArt,
   Vignette,
 } from "./room/Art";
+import Tide from "./room/Tide";
 
 // Clickable area of each object, in SVG units (viewBox 0 0 800 500).
 const BOX: Record<ObjectId, { x: number; y: number; w: number; h: number }> = {
-  calendar: { x: 56, y: 66, w: 98, h: 114 },
-  painting: { x: 234, y: 54, w: 192, h: 122 },
-  bookshelf: { x: 551, y: 56, w: 123, h: 283 },
-  panel: { x: 34, y: 209, w: 122, h: 100 },
-  drawer: { x: 300, y: 272, w: 106, h: 84 },
-  locker: { x: 436, y: 136, w: 104, h: 204 },
-  door: { x: 682, y: 56, w: 116, h: 290 },
+  chart: { x: 56, y: 62, w: 98, h: 124 },
+  portrait: { x: 234, y: 54, w: 192, h: 122 },
+  shelf: { x: 551, y: 34, w: 123, h: 305 },
+  console: { x: 34, y: 209, w: 122, h: 100 },
+  chest: { x: 290, y: 298, w: 124, h: 100 },
+  cabinet: { x: 436, y: 140, w: 104, h: 200 },
+  door: { x: 682, y: 56, w: 104, h: 290 },
 };
 
 const nameOf = (id: ObjectId) => OBJECTS.find((o) => o.id === id)?.name ?? id;
@@ -79,7 +81,7 @@ export default function Room() {
   const interact = useGameStore((s) => s.interact);
   const [hovered, setHovered] = useState<ObjectId | null>(null);
 
-  const hasNote = inventory.includes("calendar-note");
+  const hasNote = inventory.includes("chart-note");
   const selected = selectedItem ? ITEMS[selectedItem] : null;
 
   const common = { onActivate: interact, onHover: setHovered };
@@ -87,47 +89,46 @@ export default function Room() {
 
   return (
     <div className="panel overflow-hidden">
-      <div className="relative">
-        <svg
-          viewBox="0 0 800 500"
-          className="block h-auto w-full"
-          role="group"
-          aria-label="Escape room scene"
-        >
-          <Defs />
-          <Scene />
+      <svg
+        viewBox="0 0 800 500"
+        className="block h-auto w-full"
+        role="group"
+        aria-label="The keeper's room in Greywater Point Lighthouse"
+      >
+        <Defs />
+        <Scene />
 
-          <Hotspot id="calendar" done={hasNote} target={target(hasNote)} {...common}>
-            <CalendarArt taken={hasNote} />
-          </Hotspot>
-          <Hotspot id="painting" done={flags.paintingRevealed} target={target(flags.paintingRevealed)} {...common}>
-            <PaintingArt revealed={flags.paintingRevealed} uvReady={selectedItem === "uv-light"} />
-          </Hotspot>
-          <Hotspot id="bookshelf" target={false} {...common}>
-            <ShelfArt />
-          </Hotspot>
-          <Hotspot id="panel" done={flags.panelSolved} target={target(flags.panelSolved)} {...common}>
-            <PanelArt solved={flags.panelSolved} />
-          </Hotspot>
-          <Hotspot id="drawer" done={flags.drawerOpen} target={target(flags.drawerOpen)} {...common}>
-            <DrawerArt open={flags.drawerOpen} />
-          </Hotspot>
-          <Hotspot id="locker" done={flags.lockerOpen} target={target(flags.lockerOpen)} {...common}>
-            <LockerArt open={flags.lockerOpen} />
-          </Hotspot>
-          <Hotspot id="door" target={selectedItem !== null} {...common}>
-            <DoorArt cardReady={selectedItem === "access-card"} />
-          </Hotspot>
+        <Hotspot id="chart" done={hasNote} target={target(hasNote)} {...common}>
+          <ChartArt taken={hasNote} />
+        </Hotspot>
+        <Hotspot id="portrait" done={flags.portraitRevealed} target={target(flags.portraitRevealed)} {...common}>
+          <PortraitArt revealed={flags.portraitRevealed} lanternReady={selectedItem === "lantern"} />
+        </Hotspot>
+        <Hotspot id="shelf" target={false} {...common}>
+          <ShelfArt />
+        </Hotspot>
+        <Hotspot id="console" done={flags.consoleSolved} target={target(flags.consoleSolved)} {...common}>
+          <ConsoleArt solved={flags.consoleSolved} />
+        </Hotspot>
+        <Hotspot id="chest" done={flags.chestOpen} target={target(flags.chestOpen)} {...common}>
+          <ChestArt open={flags.chestOpen} />
+        </Hotspot>
+        <Hotspot id="cabinet" done={flags.cabinetOpen} target={target(flags.cabinetOpen)} {...common}>
+          <CabinetArt open={flags.cabinetOpen} />
+        </Hotspot>
+        <Hotspot id="door" target={selectedItem !== null} {...common}>
+          <DoorArt keyReady={selectedItem === "harbor-key"} />
+        </Hotspot>
 
-          <Vignette />
-        </svg>
-        <div className="scan" />
-      </div>
+        <Tide />
+        <Lightning />
+        <Vignette />
+      </svg>
 
       {/* context bar: tells the player what is hovered / what they are holding */}
       <div className="room-bar flex min-h-11 items-center justify-between gap-3 px-4 py-2 text-sm">
-        <span className="font-display tracking-wide text-accent">
-          {hovered ? `▸ ${nameOf(hovered)}` : "▸ Investigate the room"}
+        <span className="font-display tracking-wide text-warn">
+          {hovered ? `▸ ${nameOf(hovered)}` : "▸ Search the room"}
         </span>
         <span className="text-right text-xs text-muted sm:text-sm">
           {selected ? (

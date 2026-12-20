@@ -39,7 +39,7 @@ export default function Modal({ title, onClose, children }: Props) {
         className="panel anim-pop w-full max-w-sm p-5 outline-none"
       >
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-display text-sm tracking-widest text-accent">{title}</h2>
+          <h2 className="font-display text-sm tracking-widest text-warn">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="btn px-2.5 py-1">
             ✕
           </button>

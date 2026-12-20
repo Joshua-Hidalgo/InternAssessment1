@@ -37,26 +37,31 @@ export default function Game() {
   }, [phase, tick]);
 
   if (!ready) {
-    return <p className="mt-24 text-muted">Loading…</p>;
+    return (
+      <div className="mt-32 flex flex-col items-center gap-3 text-muted">
+        <span className="anim-flicker text-4xl">🏮</span>
+        <p className="font-display tracking-[0.3em]">LIGHTING THE LAMP…</p>
+      </div>
+    );
   }
 
   if (phase === "menu") return <MenuScreen />;
   if (phase === "won" || phase === "lost") return <EndScreen />;
 
   return (
-    <div className="flex w-full max-w-4xl flex-col gap-3">
+    <div className="anim-fade-up flex w-full max-w-4xl flex-col gap-3">
       <HUD />
       <Room />
       <Inventory />
       <Toast />
 
       {openPuzzle === "keypad" && (
-        <Modal title="🔒 Desk Drawer Keypad" onClose={closePuzzle}>
+        <Modal title="🔒 Sea Chest · Combination" onClose={closePuzzle}>
           <KeypadLock onSubmit={submitKeypad} />
         </Modal>
       )}
       {openPuzzle === "colors" && (
-        <Modal title="🎛️ Control Panel" onClose={closePuzzle}>
+        <Modal title="🎛️ Beacon Console" onClose={closePuzzle}>
           <ColorSequence onSubmit={submitColors} />
         </Modal>
       )}

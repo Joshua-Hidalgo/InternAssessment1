@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/orbitron"; // self-hosted display font (no network needed)
+import "@fontsource-variable/cinzel"; // self-hosted display font (no network needed)
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "The Escape Room",
-  description: "Solve the puzzles and escape the facility before time runs out.",
+  title: "The Keeper's Last Light | Escape Room",
+  description:
+    "A storm, a bolted door, and a rising tide. Solve the keeper's puzzles and escape Greywater Point Lighthouse.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

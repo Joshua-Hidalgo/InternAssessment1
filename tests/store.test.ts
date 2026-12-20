@@ -12,19 +12,19 @@ import { useGameStore } from "../src/store/gameStore";
 const g = () => useGameStore.getState();
 
 /** Plays the whole chain up to (and including) the given step. */
-function play(upTo: "calendar" | "drawer" | "locker" | "painting" | "panel") {
-  g().interact("calendar");
-  if (upTo === "calendar") return;
-  g().interact("drawer");
-  g().submitKeypad("1987");
-  if (upTo === "drawer") return;
-  g().selectItem("brass-key");
-  g().interact("locker");
-  if (upTo === "locker") return;
-  g().selectItem("uv-light");
-  g().interact("painting");
-  if (upTo === "painting") return;
-  g().interact("panel");
+function play(upTo: "chart" | "chest" | "cabinet" | "portrait" | "console") {
+  g().interact("chart");
+  if (upTo === "chart") return;
+  g().interact("chest");
+  g().submitKeypad("1874");
+  if (upTo === "chest") return;
+  g().selectItem("iron-key");
+  g().interact("cabinet");
+  if (upTo === "cabinet") return;
+  g().selectItem("lantern");
+  g().interact("portrait");
+  if (upTo === "portrait") return;
+  g().interact("console");
   g().submitColors(["red", "blue", "green"]);
 }
 
@@ -36,91 +36,91 @@ afterEach(() => {
 describe("core challenge: interconnected puzzles", () => {
   it("can be completed in the intended order", () => {
     g().newGame();
-    play("panel");
-    g().selectItem("access-card");
+    play("console");
+    g().selectItem("harbor-key");
     g().interact("door");
     assert.equal(g().phase, "won");
   });
 
   it("each step rewards the item the next step needs", () => {
     g().newGame();
-    play("calendar");
-    assert.ok(g().inventory.includes("calendar-note"));
-    play("drawer");
-    assert.ok(g().inventory.includes("brass-key"));
-    play("locker");
-    assert.ok(g().inventory.includes("uv-light"));
-    assert.ok(!g().inventory.includes("brass-key"), "key is consumed");
-    play("painting");
-    assert.ok(g().inventory.includes("color-note"));
-    play("panel");
-    assert.ok(g().inventory.includes("access-card"));
+    play("chart");
+    assert.ok(g().inventory.includes("chart-note"));
+    play("chest");
+    assert.ok(g().inventory.includes("iron-key"));
+    play("cabinet");
+    assert.ok(g().inventory.includes("lantern"));
+    assert.ok(!g().inventory.includes("iron-key"), "key is consumed");
+    play("portrait");
+    assert.ok(g().inventory.includes("signal-note"));
+    play("console");
+    assert.ok(g().inventory.includes("harbor-key"));
   });
 });
 
 describe("no bypass: prerequisites are enforced", () => {
-  it("keypad cannot be opened or submitted without the calendar clue", () => {
+  it("keypad cannot be opened or submitted without the tide chart clue", () => {
     g().newGame();
-    g().interact("drawer");
+    g().interact("chest");
     assert.equal(g().openPuzzle, null);
-    assert.equal(g().submitKeypad("1987"), false);
-    assert.equal(g().flags.drawerOpen, false);
+    assert.equal(g().submitKeypad("1874"), false);
+    assert.equal(g().flags.chestOpen, false);
   });
 
   it("a wrong keypad code is rejected", () => {
     g().newGame();
-    g().interact("calendar");
-    g().interact("drawer");
+    g().interact("chart");
+    g().interact("chest");
     assert.equal(g().submitKeypad("0000"), false);
-    assert.equal(g().flags.drawerOpen, false);
+    assert.equal(g().flags.chestOpen, false);
   });
 
-  it("locker needs the key to be selected (not just owned)", () => {
+  it("cabinet needs the key to be selected (not just owned)", () => {
     g().newGame();
-    play("drawer");
-    g().interact("locker");
-    assert.equal(g().flags.lockerOpen, false);
+    play("chest");
+    g().interact("cabinet");
+    assert.equal(g().flags.cabinetOpen, false);
   });
 
-  it("locker rejects the wrong item", () => {
+  it("cabinet rejects the wrong item", () => {
     g().newGame();
-    play("drawer");
-    g().selectItem("calendar-note");
-    g().interact("locker");
-    assert.equal(g().flags.lockerOpen, false);
+    play("chest");
+    g().selectItem("chart-note");
+    g().interact("cabinet");
+    assert.equal(g().flags.cabinetOpen, false);
   });
 
-  it("painting needs the UV light", () => {
+  it("painting needs the lantern", () => {
     g().newGame();
-    play("locker");
-    g().interact("painting");
-    assert.equal(g().flags.paintingRevealed, false);
+    play("cabinet");
+    g().interact("portrait");
+    assert.equal(g().flags.portraitRevealed, false);
   });
 
-  it("control panel needs the hidden message and the right order", () => {
+  it("beacon console needs the hidden message and the right order", () => {
     g().newGame();
-    g().interact("panel");
+    g().interact("console");
     assert.equal(g().openPuzzle, null);
     assert.equal(g().submitColors(["red", "blue", "green"]), false);
-    play("painting");
-    g().interact("panel");
+    play("portrait");
+    g().interact("console");
     assert.equal(g().submitColors(["blue", "red", "green"]), false);
-    assert.equal(g().flags.panelSolved, false);
+    assert.equal(g().flags.consoleSolved, false);
   });
 
-  it("exit door needs the access card to be selected", () => {
+  it("harbour door needs the harbour key to be selected", () => {
     g().newGame();
-    play("panel");
+    play("console");
     g().interact("door");
     assert.equal(g().phase, "playing");
-    g().selectItem("uv-light");
+    g().selectItem("lantern");
     g().interact("door");
     assert.equal(g().phase, "playing");
   });
 
   it("an item the player does not own cannot be selected", () => {
     g().newGame();
-    g().selectItem("access-card");
+    g().selectItem("harbor-key");
     assert.equal(g().selectedItem, null);
   });
 });
@@ -128,12 +128,12 @@ describe("no bypass: prerequisites are enforced", () => {
 describe("rapid clicking", () => {
   it("never duplicates items or re-triggers a solved puzzle", () => {
     g().newGame();
-    for (let i = 0; i < 5; i++) g().interact("calendar");
-    assert.equal(g().inventory.filter((i) => i === "calendar-note").length, 1);
-    g().interact("drawer");
-    g().submitKeypad("1987");
-    assert.equal(g().submitKeypad("1987"), false, "already solved");
-    assert.equal(g().inventory.filter((i) => i === "brass-key").length, 1);
+    for (let i = 0; i < 5; i++) g().interact("chart");
+    assert.equal(g().inventory.filter((i) => i === "chart-note").length, 1);
+    g().interact("chest");
+    g().submitKeypad("1874");
+    assert.equal(g().submitKeypad("1874"), false, "already solved");
+    assert.equal(g().inventory.filter((i) => i === "iron-key").length, 1);
   });
 });
 
@@ -148,10 +148,10 @@ describe("hints", () => {
   it("follow the player's progress", () => {
     g().newGame();
     g().requestHint();
-    assert.match(g().feedback?.text ?? "", /calendar/i);
-    play("drawer");
+    assert.match(g().feedback?.text ?? "", /chart/i);
+    play("chest");
     g().requestHint();
-    assert.match(g().feedback?.text ?? "", /locker/i);
+    assert.match(g().feedback?.text ?? "", /cabinet/i);
   });
 });
 
@@ -161,14 +161,14 @@ describe("timer and mission end", () => {
     for (let i = 0; i < TOTAL_TIME; i++) g().tick();
     assert.equal(g().phase, "lost");
     assert.equal(g().timeLeft, 0);
-    g().interact("calendar");
+    g().interact("chart");
     assert.equal(g().inventory.length, 0);
   });
 
   it("actions and ticks are ignored after winning", () => {
     g().newGame();
-    play("panel");
-    g().selectItem("access-card");
+    play("console");
+    g().selectItem("harbor-key");
     g().interact("door");
     const before = g().timeLeft;
     g().tick();
@@ -199,34 +199,62 @@ describe("timer and mission end", () => {
   });
 });
 
+describe("saved data validation", () => {
+  it("ignores invalid or tampered save data instead of crashing", async () => {
+    savedData.set(
+      "keepers-light-save-v1",
+      JSON.stringify({
+        state: {
+          phase: "hacked",
+          started: true,
+          timeLeft: 99999,
+          hintsLeft: -5,
+          inventory: ["iron-key", "iron-key", "not-an-item", 42],
+          selectedItem: "harbor-key",
+          flags: { chestOpen: "yes", cabinetOpen: true },
+        },
+        version: 1,
+      })
+    );
+    await useGameStore.persist.rehydrate();
+    assert.equal(g().phase, "menu");
+    assert.deepEqual(g().inventory, ["iron-key"]);
+    assert.equal(g().timeLeft, TOTAL_TIME, "time is capped");
+    assert.equal(g().hintsLeft, 0, "hints are clamped");
+    assert.equal(g().selectedItem, null, "cannot select an item you do not own");
+    assert.equal(g().flags.chestOpen, false);
+    assert.equal(g().flags.cabinetOpen, true);
+  });
+});
+
 describe("progress management", () => {
   it("restart resets everything", () => {
     g().newGame();
-    play("locker");
+    play("cabinet");
     g().requestHint();
     g().newGame();
     assert.equal(g().inventory.length, 0);
     assert.equal(g().timeLeft, TOTAL_TIME);
     assert.equal(g().hintsLeft, 3);
-    assert.equal(g().flags.drawerOpen, false);
+    assert.equal(g().flags.chestOpen, false);
   });
 
   it("autosaves progress, and a refresh while playing returns to the menu", () => {
     g().newGame();
-    play("drawer");
-    const saved = JSON.parse(savedData.get("escape-room-save-v1") ?? "{}");
+    play("chest");
+    const saved = JSON.parse(savedData.get("keepers-light-save-v1") ?? "{}");
     assert.equal(saved.state.phase, "menu");
-    assert.ok(saved.state.inventory.includes("brass-key"));
+    assert.ok(saved.state.inventory.includes("iron-key"));
     assert.equal(saved.state.openPuzzle, undefined, "temporary UI state is not saved");
   });
 
   it("Continue resumes the saved game", () => {
     g().newGame();
-    play("drawer");
+    play("chest");
     g().saveAndExit();
     assert.equal(g().phase, "menu");
     g().continueGame();
     assert.equal(g().phase, "playing");
-    assert.ok(g().inventory.includes("brass-key"));
+    assert.ok(g().inventory.includes("iron-key"));
   });
 });

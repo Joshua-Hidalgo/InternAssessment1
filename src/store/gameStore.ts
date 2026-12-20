@@ -4,6 +4,7 @@ import {
   COLOR_SEQUENCE,
   Flags,
   HINTS,
+  ITEMS,
   ItemId,
   KEYPAD_CODE,
   LORE,
@@ -62,6 +63,52 @@ const freshProgress = () => ({
 let feedbackCounter = 0;
 let lastTickAt = 0; // real clock time of the previous tick (see tick())
 let loreIndex = 0;
+
+export const SAVE_KEY = "keepers-light-save-v1";
+
+const isItemId = (value: unknown): value is ItemId =>
+  typeof value === "string" && value in ITEMS;
+
+const clampInt = (value: unknown, fallback: number, max: number) =>
+  typeof value === "number" && Number.isFinite(value)
+    ? Math.min(Math.max(Math.round(value), 0), max)
+    : fallback;
+
+/**
+ * Validates whatever came out of localStorage, so an old, corrupted or edited
+ * save can never crash the game. Anything invalid falls back to a safe value.
+ */
+function readSavedGame(persisted: unknown, current: GameStore): GameStore {
+  if (typeof persisted !== "object" || persisted === null) return current;
+  const saved = persisted as Record<string, unknown>;
+  const rawFlags =
+    typeof saved.flags === "object" && saved.flags !== null
+      ? (saved.flags as Record<string, unknown>)
+      : {};
+
+  const inventory = Array.isArray(saved.inventory)
+    ? [...new Set(saved.inventory.filter(isItemId))]
+    : [];
+
+  return {
+    ...current,
+    phase: saved.phase === "won" || saved.phase === "lost" ? saved.phase : "menu",
+    started: saved.started === true,
+    timeLeft: clampInt(saved.timeLeft, TOTAL_TIME, TOTAL_TIME),
+    hintsLeft: clampInt(saved.hintsLeft, MAX_HINTS, MAX_HINTS),
+    inventory,
+    selectedItem:
+      isItemId(saved.selectedItem) && inventory.includes(saved.selectedItem)
+        ? saved.selectedItem
+        : null,
+    flags: {
+      chestOpen: rawFlags.chestOpen === true,
+      cabinetOpen: rawFlags.cabinetOpen === true,
+      portraitRevealed: rawFlags.portraitRevealed === true,
+      consoleSolved: rawFlags.consoleSolved === true,
+    },
+  };
+}
 
 export const useGameStore = create<GameStore>()(
   persist(
@@ -154,76 +201,76 @@ export const useGameStore = create<GameStore>()(
           const sel = s.selectedItem;
 
           switch (objectId) {
-            case "calendar":
-              if (!has("calendar-note")) {
-                give("calendar-note");
-                say("good", "A year is circled on the calendar. You take the page.");
+            case "chart":
+              if (!has("chart-note")) {
+                give("chart-note");
+                say("good", "A year is ringed in red ink. You tear off the page.");
               } else {
-                say("info", "Nothing else interesting on the calendar.");
+                say("info", "Nothing else of use on the chart.");
               }
               return;
 
-            case "bookshelf":
+            case "shelf":
               say("info", LORE[Math.min(loreIndex++, LORE.length - 1)]);
               return;
 
-            case "drawer":
-              if (s.flags.drawerOpen) {
-                say("info", "The drawer is empty now.");
-              } else if (!has("calendar-note")) {
-                say("bad", "A keypad lock. You have no idea what the code is yet.");
+            case "chest":
+              if (s.flags.chestOpen) {
+                say("info", "The sea chest is empty now.");
+              } else if (!has("chart-note")) {
+                say("bad", "A brass combination lock. You don't know the combination yet.");
               } else {
                 set({ openPuzzle: "keypad" });
               }
               return;
 
-            case "locker":
-              if (s.flags.lockerOpen) {
-                say("info", "The locker is empty now.");
-              } else if (sel === "brass-key" && has("brass-key")) {
-                consume("brass-key");
-                setFlag("lockerOpen");
-                give("uv-light");
-                say("good", "Click! The locker opens. You find a UV light.");
+            case "cabinet":
+              if (s.flags.cabinetOpen) {
+                say("info", "The cabinet is empty now.");
+              } else if (sel === "iron-key" && has("iron-key")) {
+                consume("iron-key");
+                setFlag("cabinetOpen");
+                give("lantern");
+                say("good", "The lock gives way. Inside sits a storm lantern.");
               } else if (sel) {
                 say("bad", "That doesn't work here.");
               } else {
-                say("bad", "The locker is locked. It needs a key.");
+                say("bad", "The cabinet is locked. It needs a key.");
               }
               return;
 
-            case "painting":
-              if (s.flags.paintingRevealed) {
+            case "portrait":
+              if (s.flags.portraitRevealed) {
                 say("info", "You already read the hidden message.");
-              } else if (sel === "uv-light" && has("uv-light")) {
-                setFlag("paintingRevealed");
-                give("color-note");
-                say("good", "Under UV light, a hidden message glows on the painting!");
+              } else if (sel === "lantern" && has("lantern")) {
+                setFlag("portraitRevealed");
+                give("signal-note");
+                say("good", "In the lantern's glow, hidden paint shimmers across the canvas!");
               } else if (sel) {
-                say("bad", "That doesn't reveal anything.");
+                say("bad", "That reveals nothing.");
               } else {
-                say("info", "An old landscape painting. Nothing unusual in this light.");
+                say("info", "An old painting of a ship in a storm. Nothing unusual in this light.");
               }
               return;
 
-            case "panel":
-              if (s.flags.panelSolved) {
-                say("info", "The panel is powered up and humming.");
-              } else if (!has("color-note")) {
-                say("bad", "Four coloured buttons. You don't know the right order.");
+            case "console":
+              if (s.flags.consoleSolved) {
+                say("info", "The beacon is lit and humming.");
+              } else if (!has("signal-note")) {
+                say("bad", "Four coloured lenses. You don't know the right order.");
               } else {
                 set({ openPuzzle: "colors" });
               }
               return;
 
             case "door":
-              if (sel === "access-card" && has("access-card")) {
-                consume("access-card");
+              if (sel === "harbor-key" && has("harbor-key")) {
+                consume("harbor-key");
                 set({ phase: "won", openPuzzle: null, inspecting: null });
               } else if (sel) {
                 say("bad", "That doesn't work on the door.");
               } else {
-                say("bad", "Locked. A card reader blinks red.");
+                say("bad", "Bolted shut. A heavy lock holds the harbour door.");
               }
               return;
           }
@@ -234,32 +281,32 @@ export const useGameStore = create<GameStore>()(
           const s = get();
           // guards: puzzle must be open, clue found, not already solved
           if (!isPlaying() || s.openPuzzle !== "keypad") return false;
-          if (!s.inventory.includes("calendar-note") || s.flags.drawerOpen) return false;
+          if (!s.inventory.includes("chart-note") || s.flags.chestOpen) return false;
 
           if (code === KEYPAD_CODE) {
-            setFlag("drawerOpen");
-            give("brass-key");
+            setFlag("chestOpen");
+            give("iron-key");
             set({ openPuzzle: null });
-            say("good", "Access granted! The drawer opens. You find a brass key.");
+            say("good", "Click! The sea chest creaks open. You find an iron key.");
             return true;
           }
-          say("bad", "Wrong code. The keypad buzzes.");
+          say("bad", "Wrong combination. The lock stays shut.");
           return false;
         },
 
         submitColors: (sequence) => {
           const s = get();
           if (!isPlaying() || s.openPuzzle !== "colors") return false;
-          if (!s.inventory.includes("color-note") || s.flags.panelSolved) return false;
+          if (!s.inventory.includes("signal-note") || s.flags.consoleSolved) return false;
 
           if (sequence.join(",") === COLOR_SEQUENCE.join(",")) {
-            setFlag("panelSolved");
-            give("access-card");
+            setFlag("consoleSolved");
+            give("harbor-key");
             set({ openPuzzle: null });
-            say("good", "Power restored! A slot ejects an access card.");
+            say("good", "The beacon roars to life! A hatch drops a brass harbour key.");
             return true;
           }
-          say("bad", "Wrong order. The panel resets with a loud buzz.");
+          say("bad", "Wrong order. The beacon sputters out.");
           return false;
         },
 
@@ -279,10 +326,11 @@ export const useGameStore = create<GameStore>()(
       };
     },
     {
-      name: "escape-room-save-v1",
+      name: SAVE_KEY,
       version: 1,
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // we rehydrate manually after mount (avoids Next.js hydration errors)
+      merge: readSavedGame,
       partialize: (s) => ({
         // a page refresh while playing returns to the menu, where "Continue" is offered
         phase: s.phase === "playing" ? ("menu" as Phase) : s.phase,

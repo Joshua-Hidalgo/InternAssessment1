@@ -4,9 +4,9 @@ import { useEffect } from "react";
 import { useGameStore } from "@/store/gameStore";
 
 const STYLES = {
-  good: "border-ok bg-[#04201a] text-ok shadow-[0_0_24px_rgba(52,211,153,0.25)]",
-  bad: "border-danger bg-[#260b0b] text-danger shadow-[0_0_24px_rgba(248,113,113,0.25)]",
-  info: "border-accent bg-[#06222b] text-accent shadow-[0_0_24px_rgba(34,211,238,0.25)]",
+  good: "border-ok bg-[#0a2214] text-ok shadow-[0_0_24px_rgba(139,226,139,0.22)]",
+  bad: "border-danger bg-[#2a0f0e] text-danger shadow-[0_0_24px_rgba(240,112,106,0.25)]",
+  info: "border-warn bg-[#2a2008] text-warn shadow-[0_0_24px_rgba(246,196,83,0.22)]",
 } as const;
 
 const ICONS = { good: "✔", bad: "✖", info: "ℹ" } as const;
