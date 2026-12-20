@@ -4,7 +4,7 @@ An interactive, browser-based escape room built with **Next.js (App Router), Rea
 
 > **Story:** A storm wrecked your ship off Greywater Point. You swim to shore and hide in an old lighthouse. When you wake up, the keeper, Silas Marrow, is gone. The exit door is locked and water is coming into the room. His notes, an old chest, and a light panel that no longer works are your only way out. Solve the connected puzzles and escape within **10 minutes**, before the room floods.
 
-**Live demo:** _add your Vercel link here_
+**Live demo:** https://escape-room-hidalgo.vercel.app/
 
 ---
 
@@ -21,9 +21,8 @@ An interactive, browser-based escape room built with **Next.js (App Router), Rea
 10. [UI / UX design](#ui--ux-design)
 11. [Testing approach and edge cases](#testing-approach-and-edge-cases)
 12. [Known limitations and potential improvements](#known-limitations-and-potential-improvements)
-13. [Deployment](#deployment)
-14. [Troubleshooting](#troubleshooting)
-15. [AI utilization](#ai-utilization)
+13. [Troubleshooting](#troubleshooting)
+14. [AI utilization](#ai-utilization)
 
 ---
 
@@ -238,7 +237,8 @@ Components never decide whether an action is allowed.
 1. **Automated game-logic tests** (`tests/store.test.ts`, 21 tests, Node's built-in test runner). Because every rule lives in the Zustand store, the whole game can be tested without a browser: run `npx tsx --test tests/store.test.ts`.
 2. **Manual browser testing** of a full playthrough, on desktop, a 768px tablet width, and a 375px phone width (Chrome).
 3. **Hands-on manual verification:** I also tested the game myself by clicking through every button and interaction (objects, inventory, combination lock, signal panel, hints, timer, save, continue and restart) to verify that everything works, even though the code was AI-assisted.
-4. **Static checks:** `npm run lint` and `npm run build` (TypeScript strict mode) must pass.
+4. **Usability feedback test (about 10 minutes):** I asked a friend to play the game without any explanation from me, and checked whether they could finish the task on their own. 
+5. **Static checks:** `npm run lint` and `npm run build` (TypeScript strict mode) must pass.
 
 **Identified edge cases**
 
@@ -286,17 +286,6 @@ Components never decide whether an action is allowed.
 
 ---
 
-## Deployment
-
-The project has no backend or environment variables, so it deploys to any static-friendly Next.js host. **Vercel (free Hobby plan)** is recommended:
-
-1. Push the project to GitHub.
-2. Go to <https://vercel.com>, sign in with GitHub, and choose **Add New → Project**.
-3. Import this repository. Keep the default settings (Framework: Next.js).
-4. Click **Deploy**. You will get a public URL such as `https://your-project.vercel.app`.
-5. Put the URL at the top of this README.
-
-Every `git push` to `main` redeploys automatically. Saved progress is stored per browser and domain.
 
 ---
 
@@ -320,12 +309,11 @@ AI tools were allowed and encouraged, and were used throughout this project.
 |---|---|
 | **Claude** | Planning and design: theme, puzzle chain, state model and architecture. Generated the initial code (store, components, SVG room art, styling), the game-logic tests, and documentation drafts. Also used for a requirements audit against the assessment document. |
 
-**Design inspiration:** I browsed Pinterest for UI ideas and sample escape-room and point-and-click games to get ideas for the possible layout and visual design of the game. I gave Claude my saved screenshots and sample UIs, and Claude helped improve and refine them into the final design.
-
 **Workflow**
 1. Read the assessment and list the requirements (ER-01 to ER-10 and the core challenge).
 2. Ask the AI to design the puzzle dependency chain and the typed state model first, before any code.
 3. Generate the project in small, reviewable files.
-4. Review every file, run `npm run lint` and `npm run build`, run the automated tests, and play the game in the browser.
+4. Ask the AI to generate two different UI versions of the game, compare them, and choose one. I chose Version 2 because it has a more complete landing page and end screens, and its overall UI looks better.
+5. run `npm run lint` and `npm run build`, run the automated tests, and play the game in the browser.
 
-**Human responsibility:** all AI output was reviewed and tested before being committed.
+All AI output was reviewed and tested before being committed.
