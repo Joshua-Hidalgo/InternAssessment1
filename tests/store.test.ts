@@ -97,7 +97,7 @@ describe("no bypass: prerequisites are enforced", () => {
     assert.equal(g().flags.portraitRevealed, false);
   });
 
-  it("beacon console needs the hidden message and the right order", () => {
+  it("light panel needs the hidden message and the right order", () => {
     g().newGame();
     g().interact("console");
     assert.equal(g().openPuzzle, null);
@@ -108,7 +108,7 @@ describe("no bypass: prerequisites are enforced", () => {
     assert.equal(g().flags.consoleSolved, false);
   });
 
-  it("harbour door needs the harbour key to be selected", () => {
+  it("exit door needs the exit key to be selected", () => {
     g().newGame();
     play("console");
     g().interact("door");

@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "The Keeper's Last Light | Escape Room",
   description:
-    "A storm, a bolted door, and a rising tide. Solve the keeper's puzzles and escape Greywater Point Lighthouse.",
+    "A storm, a locked door, and rising water. Solve the puzzles and escape the lighthouse before time runs out.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

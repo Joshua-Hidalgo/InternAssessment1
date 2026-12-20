@@ -70,9 +70,9 @@ export default function KeypadLock({ length = 4, onSubmit }: Props) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex w-full items-center justify-between text-xs text-muted">
-        <span>BRASS COMBINATION LOCK</span>
+        <span>ENTER THE 4-DIGIT CODE</span>
         <span className={status === "wrong" ? "text-danger" : status === "ok" ? "text-ok" : ""}>
-          {status === "wrong" ? "JAMMED" : status === "ok" ? "OPEN" : "LOCKED"}
+          {status === "wrong" ? "WRONG" : status === "ok" ? "OPEN" : "LOCKED"}
         </span>
       </div>
 

@@ -41,12 +41,12 @@ export default function EndScreen() {
               won ? "text-warn glow-text" : "text-danger"
             }`}
           >
-            {won ? "The Light Returns" : "The Tide Wins"}
+            {won ? "You Escaped!" : "The Water Won"}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-muted">
             {won
-              ? "The harbour door grinds open and grey dawn spills in. Behind you, the beacon sweeps the water once more. Silas's secrets are safe, and so are you."
-              : "The sea climbs the walls and the lamp drowns in the dark. Greywater Point keeps another secret. Try again."}
+              ? "The door opens and the morning light comes in. The lighthouse light is shining again, and you are safe."
+              : "The water rose too high and the room flooded. Try again and escape faster!"}
           </p>
         </div>
       </section>

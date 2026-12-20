@@ -6,9 +6,9 @@ import LighthouseArt from "./art/LighthouseArt";
 import { formatTime } from "./HUD";
 
 const STEPS = [
-  { icon: "🔍", title: "Search", text: "Click objects in the keeper's room to examine them." },
+  { icon: "🔍", title: "Search", text: "Click objects in the room to look at them." },
   { icon: "🎒", title: "Use items", text: "Select an item in your inventory, then click where to use it." },
-  { icon: "🌊", title: "Beat the tide", text: "10 minutes, 3 hints, and a sea that keeps rising." },
+  { icon: "🌊", title: "Race the water", text: "You have 10 minutes and 3 hints before the room floods." },
 ];
 
 export default function MenuScreen() {
@@ -36,14 +36,14 @@ export default function MenuScreen() {
         </div>
         <div className="relative -mt-10 px-5 pb-7 text-center sm:-mt-16">
           <p className="mb-2 text-[11px] uppercase tracking-[0.35em] text-muted">
-            Greywater Point Lighthouse · One stormy night
+            Greywater Lighthouse · A stormy night
           </p>
           <h1 className="glow-text font-display text-4xl font-black leading-tight text-warn sm:text-6xl">
             The Keeper&apos;s Last Light
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-muted">
-            The tide is rising, the harbour door is bolted, and the keeper is gone. Follow his
-            hidden notes before the sea claims the room.
+            The water is rising, the door is locked, and the keeper is gone. Find his hidden
+            clues before the water fills the room.
           </p>
         </div>
       </section>
@@ -51,16 +51,16 @@ export default function MenuScreen() {
       <div className="mt-5 grid gap-5 md:grid-cols-5">
         {/* story */}
         <section className="panel anim-rise delay-1 p-5 md:col-span-3">
-          <h2 className="mb-2 font-display text-sm tracking-[0.25em] text-accent">TONIGHT&apos;S STORY</h2>
+          <h2 className="mb-2 font-display text-sm tracking-[0.25em] text-accent">THE STORY</h2>
           <p className="text-sm leading-relaxed text-muted">
-            A storm wrecked your ship off Greywater Point. Half-drowned, you crawled into the
-            lighthouse and collapsed in the keeper&apos;s quarters. Now you wake to find{" "}
-            <span className="text-ink">old Silas Marrow is gone</span>, the harbour door is bolted
-            from the inside, and seawater is creeping across the floor.
+            A storm wrecked your ship near Greywater Point. You swam to shore and hid in the
+            lighthouse. Now you wake up in the keeper&apos;s room. The keeper,{" "}
+            <span className="text-ink">Silas Marrow, is gone</span>. The door is locked from the
+            inside, and water is slowly coming in.
           </p>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            His journals hint at notes hidden around the room, a sea chest, and a beacon that has
-            been dark for years. <span className="text-ink">Light it, find the key, and get out.</span>
+            His notes say he hid clues around the room. {" "}
+            <span className="text-ink">Find the clues, turn the lighthouse light back on, and get the key to escape.</span>
           </p>
         </section>
 

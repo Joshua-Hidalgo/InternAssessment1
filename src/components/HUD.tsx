@@ -30,7 +30,7 @@ export default function HUD() {
         {/* timer */}
         <div>
           <div className="text-[10px] uppercase tracking-[0.25em] text-muted">
-            Tide reaches the floor in
+            Room floods in
           </div>
           <div
             role="timer"

@@ -2,7 +2,7 @@
 
 An interactive, browser-based escape room built with **Next.js (App Router), React, TypeScript, Tailwind CSS, and Zustand**.
 
-> **Story:** A storm wrecked your ship off Greywater Point. Half-drowned, you crawl into the lighthouse and collapse in the keeper's quarters. When you wake, old Silas Marrow is gone, the harbour door is bolted from the inside, and the tide is creeping across the floor. His hidden notes, a sea chest, and a beacon that has been dark for years are the only way out. Solve the connected puzzles and escape within **10 minutes**, before the sea fills the room.
+> **Story:** A storm wrecked your ship off Greywater Point. You swim to shore and hide in an old lighthouse. When you wake up, the keeper, Silas Marrow, is gone. The exit door is locked and water is coming into the room. His notes, an old chest, and a light panel that no longer works are your only way out. Solve the connected puzzles and escape within **10 minutes**, before the room floods.
 
 **Live demo:** _add your Vercel link here_
 
@@ -65,9 +65,9 @@ No environment variables, backend, or database are needed. Progress is stored in
 ---
 
 ## How to play
-- **Click objects** in the keeper's room to examine them.
+- **Click objects** in the lighthouse room to look at them.
 - Click an item in the **Inventory** to select it (gold glow), then **click an object** to use it. Use 🔍 to inspect an item.
-- You have **3 hints** (context-aware) and **10 minutes**. Watch the water: **the tide rises as time runs out**.
+- You have **3 hints** (context-aware) and **10 minutes**. Watch the water: **it rises as time runs out**.
 - Progress saves automatically. Use **Save & Exit** to go back to the menu and **Continue** later, or **Restart** to begin again.
 - Keyboard: `Tab` to move between objects, `Enter` or `Space` to interact, `Esc` to close dialogs, number keys and `Enter` on the combination lock.
 
@@ -78,11 +78,11 @@ No environment variables, backend, or database are needed. Progress is stored in
 | # | Action | Result |
 |---|--------|--------|
 | 1 | Click the **Tide Chart** | Get *Tide Chart Page* (clue: the year **1874**) |
-| 2 | Click the **Sea Chest**, enter `1874` on the combination lock | Get *Iron Key* |
-| 3 | Select the key, click the **Storm Cabinet** | Get *Storm Lantern* (the key is consumed) |
-| 4 | Select the lantern, click the **Shipwreck Painting** | Get *Signal Code* (clue: **RED, BLUE, GREEN**) |
-| 5 | Click the **Beacon Console**, press Red, then Blue, then Green | The beacon wakes and drops the *Harbour Key* |
-| 6 | Select the harbour key, click the **Harbour Door** | **You escape!** |
+| 2 | Click the **Old Chest**, enter `1874` on the combination lock | Get *Iron Key* |
+| 3 | Select the key, click the **Wooden Cabinet** | Get *Storm Lantern* (the key is consumed) |
+| 4 | Select the lantern, click the **Ship Painting** | Get *Hidden Note* (clue: **RED, BLUE, GREEN**) |
+| 5 | Click the **Light Panel**, press Red, then Blue, then Green | The big light turns on and drops the *Exit Key* |
+| 6 | Select the exit key, click the **Exit Door** | **You escape!** |
 
 Every step requires the previous one. The prerequisites are enforced inside the store actions, so they cannot be bypassed from the UI. The logbooks on the shelf are optional lore and are not needed to win.
 
@@ -99,7 +99,7 @@ These are extras that do not interfere with the mandatory requirements:
 | Feature | Description |
 |---|---|
 | Storyline and lore | Story-driven landing page, story-flavoured clue texts, and optional lore in the logbooks. |
-| Rising tide | Water visibly rises in the room as the timer runs down, so the time pressure is felt, not just read. |
+| Rising water | Water visibly rises in the room as the timer runs down, so the time pressure is felt, not just read. |
 | Animated storm | Rain, waves, lightning flashes, drifting clouds and a flickering lamp (all disabled with `prefers-reduced-motion`). |
 | Landing page | Animated lighthouse hero, story card, and a saved-game summary (time left, items, puzzles solved) with Continue. |
 | Result screens | A sunrise scene when you escape and a flooded scene when you lose, with stats. |
@@ -118,14 +118,14 @@ These are extras that do not interfere with the mandatory requirements:
 
 | ID | Requirement | Where it is implemented |
 |----|-------------|-------------------------|
-| ER-01 | Interactive environment, hidden clues | `Room.tsx`, `room/Art.tsx`. Clues are hidden in the tide chart and revealed on the painting by lantern light. |
+| ER-01 | Interactive environment, hidden clues | `Room.tsx`, `room/Art.tsx`. Clues are hidden in the water chart and revealed on the painting by lantern light. |
 | ER-02 | 3+ interconnected puzzles | Combination lock, item-use (iron key, lantern), signal-colour sequence. |
 | ER-03 | Inventory management | `Inventory.tsx`, `ItemDetail.tsx`; store actions `selectItem`, `inspectItem`, give/consume helpers. |
 | ER-04 | Unlocking mechanism | Prerequisite guards in `interact`, `submitKeypad`, `submitColors` (`gameStore.ts`). |
-| ER-05 | Countdown timer | `tick()` in the store, driven by one interval in `Game.tsx`, displayed by `HUD.tsx` and visualised by `room/Tide.tsx`. |
+| ER-05 | Countdown timer | `tick()` in the store, driven by one interval in `Game.tsx`, displayed by `HUD.tsx` and shown by `room/Tide.tsx`. |
 | ER-06 | Hint system | `requestHint()` with a maximum of 3, ordered by progress (`HINTS` in `gameData.ts`). |
 | ER-07 | Dynamic feedback | `Toast.tsx` (success / error / info), shake animation on wrong input, ✓ badges on solved objects. |
-| ER-08 | Mission completion | `phase` becomes `won` (harbour door opened) or `lost` (timer reaches 0). `EndScreen.tsx`. |
+| ER-08 | Mission completion | `phase` becomes `won` (exit door opened) or `lost` (timer reaches 0). `EndScreen.tsx`. |
 | ER-09 | Progress management | Zustand `persist` to localStorage; Continue, Save & Exit, Restart, New Game. |
 | ER-10 | Custom interactive component | `KeypadLock.tsx`, a reusable combination lock with keyboard support and shake / success states (also `ColorSequence.tsx`). |
 
@@ -155,7 +155,7 @@ These are extras that do not interfere with the mandatory requirements:
 
 | Library | Purpose | Why it was chosen |
 |---|---|---|
-| **zustand** | Global game state and persistence | Very small, no providers or boilerplate, built-in `persist` middleware for localStorage (ER-09), selectors keep re-renders small (the 1-second tick only updates the HUD and the tide), and actions in one store keep all game rules and validation in one place. |
+| **zustand** | Global game state and persistence | Very small, no providers or boilerplate, built-in `persist` middleware for localStorage (ER-09), selectors keep re-renders small (the 1-second tick only updates the HUD and the water), and actions in one store keep all game rules and validation in one place. |
 | **@fontsource-variable/cinzel** | Classic engraved-style display font for titles and the timer | Self-hosted, so no external network request, no layout shift, and it works offline. It is used only for headings and the timer, and gives the nautical, storybook feeling of the theme. |
 
 Framework and tooling: `next`, `react`, `react-dom`, `tailwindcss`, `typescript`, and `eslint` (required or standard project tooling).
@@ -195,7 +195,7 @@ page.tsx (server)
     ├── EndScreen ....... phase = won | lost
     │   └── art/LighthouseArt (dawn | flood)
     └── (phase = playing)
-        ├── HUD ......... timer, tide gauge, puzzle progress, Hint / Save & Exit / Restart
+        ├── HUD ......... timer, water gauge, puzzle progress, Hint / Save & Exit / Restart
         ├── Room ........ SVG scene; one <Hotspot> per object, context bar
         │   ├── room/Art.tsx  pure drawings (ChartArt, PortraitArt, ChestArt, ...)
         │   └── room/Tide.tsx rising water
@@ -221,11 +221,11 @@ Components never decide whether an action is allowed.
 
 ## UI / UX design
 
-**Concept: "Stormy Lighthouse"**, a warm lamp-lit keeper's room on a stormy night: deep navy sea tones, sea-teal interface accents, lamp-gold highlights, and ivory text.
+**Concept: "Stormy Lighthouse"**, a warm lamp-lit lighthouse room on a stormy night: deep navy sea tones, sea-teal interface accents, lamp-gold highlights, and ivory text.
 
 - **Landing page:** an animated lighthouse hero (sweeping beam, rain, lightning, waves), the story, a clear primary call to action, and a saved-game summary when a game can be continued.
-- **A single SVG room** that scales to any screen. Objects change appearance with the game state (torn chart, open chest and cabinet, glowing hidden message, lit beacon). A porthole shows the storm outside.
-- **The tide rises** inside the room as time runs out, and a tide gauge and puzzle diamonds in the HUD show progress at a glance.
+- **A single SVG room** that scales to any screen. Objects change appearance with the game state (torn chart, open chest and cabinet, glowing hidden message, lit light). A porthole shows the storm outside.
+- **The water rises** inside the room as time runs out, and a water gauge and puzzle diamonds in the HUD show progress at a glance.
 - **Clear affordances:** hover and focus glow, a context bar, dashed target outlines when holding an item.
 - **Clear feedback:** coloured toasts with icons, shake on errors, ✓ badges on solved objects, red urgency mode in the last minute.
 - **Responsive:** HUD buttons collapse to icons on phones; the inventory stays in one row.
@@ -244,12 +244,12 @@ Components never decide whether an action is allowed.
 
 | Edge case | Expected behaviour | Covered by |
 |---|---|---|
-| Open the chest / console before finding the clue | Rejected with feedback; the puzzle does not open | automated |
+| Open the chest / light panel before finding the clue | Rejected with feedback; the puzzle does not open | automated |
 | Submit a wrong combination or wrong colour order | Rejected, input resets, error feedback | automated |
 | Use the wrong item on an object | "That doesn't work here", no state change | automated |
 | Use an item without selecting it | Rejected | automated |
 | Select an item the player does not own | Ignored | automated |
-| Click the harbour door without the harbour key | Stays locked | automated |
+| Click the exit door without the exit key | Stays locked | automated |
 | Request more than 3 hints | Refused with message | automated |
 | Timer reaches 0 | Game is lost; further actions are ignored | automated |
 | Actions after winning or losing | Ignored | automated |

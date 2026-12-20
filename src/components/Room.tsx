@@ -93,7 +93,7 @@ export default function Room() {
         viewBox="0 0 800 500"
         className="block h-auto w-full"
         role="group"
-        aria-label="The keeper's room in Greywater Point Lighthouse"
+        aria-label="The keeper's room in the lighthouse"
       >
         <Defs />
         <Scene />
@@ -136,7 +136,7 @@ export default function Room() {
               Holding <b className="text-warn">{selected.emoji} {selected.name}</b>, click an object
             </>
           ) : (
-            "Click an object to examine it"
+            "Click an object to look at it"
           )}
         </span>
       </div>

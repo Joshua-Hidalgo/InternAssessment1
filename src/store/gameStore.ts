@@ -204,9 +204,9 @@ export const useGameStore = create<GameStore>()(
             case "chart":
               if (!has("chart-note")) {
                 give("chart-note");
-                say("good", "A year is ringed in red ink. You tear off the page.");
+                say("good", "A year is circled in red ink. You tear off the page.");
               } else {
-                say("info", "Nothing else of use on the chart.");
+                say("info", "Nothing else useful on the chart.");
               }
               return;
 
@@ -216,9 +216,9 @@ export const useGameStore = create<GameStore>()(
 
             case "chest":
               if (s.flags.chestOpen) {
-                say("info", "The sea chest is empty now.");
+                say("info", "The chest is empty now.");
               } else if (!has("chart-note")) {
-                say("bad", "A brass combination lock. You don't know the combination yet.");
+                say("bad", "A combination lock. You do not know the code yet.");
               } else {
                 set({ openPuzzle: "keypad" });
               }
@@ -231,23 +231,23 @@ export const useGameStore = create<GameStore>()(
                 consume("iron-key");
                 setFlag("cabinetOpen");
                 give("lantern");
-                say("good", "The lock gives way. Inside sits a storm lantern.");
+                say("good", "The lock opens. Inside is a lantern.");
               } else if (sel) {
-                say("bad", "That doesn't work here.");
+                say("bad", "That does not work here.");
               } else {
-                say("bad", "The cabinet is locked. It needs a key.");
+                say("bad", "The cabinet is locked. You need a key.");
               }
               return;
 
             case "portrait":
               if (s.flags.portraitRevealed) {
-                say("info", "You already read the hidden message.");
+                say("info", "You already read the hidden note.");
               } else if (sel === "lantern" && has("lantern")) {
                 setFlag("portraitRevealed");
                 give("signal-note");
-                say("good", "In the lantern's glow, hidden paint shimmers across the canvas!");
+                say("good", "In the lantern light, hidden paint glows on the painting!");
               } else if (sel) {
-                say("bad", "That reveals nothing.");
+                say("bad", "That shows nothing.");
               } else {
                 say("info", "An old painting of a ship in a storm. Nothing unusual in this light.");
               }
@@ -255,9 +255,9 @@ export const useGameStore = create<GameStore>()(
 
             case "console":
               if (s.flags.consoleSolved) {
-                say("info", "The beacon is lit and humming.");
+                say("info", "The lighthouse light is on and working.");
               } else if (!has("signal-note")) {
-                say("bad", "Four coloured lenses. You don't know the right order.");
+                say("bad", "Four colored buttons. You do not know the right order.");
               } else {
                 set({ openPuzzle: "colors" });
               }
@@ -268,9 +268,9 @@ export const useGameStore = create<GameStore>()(
                 consume("harbor-key");
                 set({ phase: "won", openPuzzle: null, inspecting: null });
               } else if (sel) {
-                say("bad", "That doesn't work on the door.");
+                say("bad", "That does not work on the door.");
               } else {
-                say("bad", "Bolted shut. A heavy lock holds the harbour door.");
+                say("bad", "The door is locked. You need a key.");
               }
               return;
           }
@@ -287,10 +287,10 @@ export const useGameStore = create<GameStore>()(
             setFlag("chestOpen");
             give("iron-key");
             set({ openPuzzle: null });
-            say("good", "Click! The sea chest creaks open. You find an iron key.");
+            say("good", "Click! The chest opens. You find an iron key.");
             return true;
           }
-          say("bad", "Wrong combination. The lock stays shut.");
+          say("bad", "Wrong code. The lock stays shut.");
           return false;
         },
 
@@ -303,10 +303,10 @@ export const useGameStore = create<GameStore>()(
             setFlag("consoleSolved");
             give("harbor-key");
             set({ openPuzzle: null });
-            say("good", "The beacon roars to life! A hatch drops a brass harbour key.");
+            say("good", "The big light turns on! A brass exit key drops out.");
             return true;
           }
-          say("bad", "Wrong order. The beacon sputters out.");
+          say("bad", "Wrong order. The light turns off.");
           return false;
         },
 

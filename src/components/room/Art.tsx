@@ -270,7 +270,7 @@ export function ConsoleArt({ solved }: { solved: boolean }) {
     <g>
       <rect x="40" y="215" width="110" height="88" rx="8" fill="#2a2118" stroke="url(#brassG)" strokeWidth="3" />
       <text x="95" y="230" textAnchor="middle" fontSize="8" fontWeight="700" fill="#d9b25c" letterSpacing="3">
-        BEACON
+        LIGHT
       </text>
       <circle cx="95" cy="248" r="12" fill="#0e0a06" stroke="url(#brassG)" strokeWidth="2" />
       <line x1="95" y1="248" x2={solved ? 103 : 88} y2={solved ? 241 : 243} stroke={solved ? "#f6c453" : "#9b8b6a"} strokeWidth="2" strokeLinecap="round" />
@@ -370,7 +370,7 @@ export function DoorArt({ keyReady }: { keyReady: boolean }) {
       <line x1="758" y1="62" x2="758" y2="74" stroke="#6b5a3a" />
       <rect x="704" y="72" width="62" height="16" rx="2" fill="#2a1a0e" stroke="#b8893a" />
       <text x="735" y="84" textAnchor="middle" fontSize="9" fontWeight="800" fill="#f6c453" letterSpacing="2">
-        HARBOUR
+        EXIT
       </text>
       {/* frame + door */}
       <rect x="686" y="92" width="96" height="250" fill="#120a06" stroke="#3a2a1a" strokeWidth="2" />

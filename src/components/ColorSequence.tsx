@@ -42,8 +42,8 @@ export default function ColorSequence({ onSubmit }: Props) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div className="flex w-full items-center justify-between text-xs text-muted">
-        <span>SET THE SIGNAL ORDER</span>
-        <span className={wrong ? "text-danger" : ""}>{wrong ? "WRONG ORDER" : "BEACON DARK"}</span>
+        <span>PRESS THE COLORS IN ORDER</span>
+        <span className={wrong ? "text-danger" : ""}>{wrong ? "WRONG ORDER" : "LIGHT OFF"}</span>
       </div>
 
       <div

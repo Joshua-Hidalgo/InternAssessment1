@@ -40,7 +40,7 @@ export default function Game() {
     return (
       <div className="mt-32 flex flex-col items-center gap-3 text-muted">
         <span className="anim-flicker text-4xl">🏮</span>
-        <p className="font-display tracking-[0.3em]">LIGHTING THE LAMP…</p>
+        <p className="font-display tracking-[0.3em]">LOADING…</p>
       </div>
     );
   }
@@ -56,12 +56,12 @@ export default function Game() {
       <Toast />
 
       {openPuzzle === "keypad" && (
-        <Modal title="🔒 Sea Chest · Combination" onClose={closePuzzle}>
+        <Modal title="🔒 Old Chest · Code Lock" onClose={closePuzzle}>
           <KeypadLock onSubmit={submitKeypad} />
         </Modal>
       )}
       {openPuzzle === "colors" && (
-        <Modal title="🎛️ Beacon Console" onClose={closePuzzle}>
+        <Modal title="🎛️ Light Panel" onClose={closePuzzle}>
           <ColorSequence onSubmit={submitColors} />
         </Modal>
       )}
